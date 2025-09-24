@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Integra Consultores</title>
+  <link rel="stylesheet" href="css/ContactoStyle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar (reutilizas la del archivo principal) -->
+  <header>
+    <nav class="navbar">
+    <div class="logo">Integra Consultores</div>
+    <ul class="menu">
+        <li><a href="ConsultoriaInicio.html">Inicio</a></li>
+        <li><a href="Servicios.html">Servicios</a></li>
+        <li><a href="Nosotros.html">Nosotros</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    </nav>
+  </header>
+
+  <!-- ====== SECCIÓN DE CONTACTO ====== -->
+  <section class="contacto">
+    <div class="contacto-container aparecer">
+      <h2>Contáctanos</h2>
+      <p>Completa el formulario y nos pondremos en contacto contigo lo antes posible.</p>
+
+      <form id="contactForm" novalidate>
+        <!-- Nombres -->
+        <div class="form-group">
+          <label for="nombre">Nombres:</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ingresa tus nombres" required>
+          <small class="error-message"></small>
+        </div>
+
+        <!-- Correo -->
+        <div class="form-group">
+          <label for="correo">Correo electrónico:</label>
+          <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+          <small class="error-message"></small>
+        </div>
+
+        <!-- Mensaje -->
+        <div class="form-group">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí" required></textarea>
+          <small class="error-message"></small>
+        </div>
+
+        <!-- Botones -->
+        <div class="form-buttons">
+          <button type="submit" class="btn-enviar">Enviar</button>
+          <button type="reset" class="btn-reset">Limpiar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Integra Consultores. Todos los derechos reservados.</p>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <!-- JS validaciones -->
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // evitar envío inmediato
+      let valido = true;
+
+      // Validar nombre
+      const nombre = document.getElementById("nombre");
+      if (nombre.value.trim() === "") {
+        mostrarError(nombre, "El nombre es obligatorio");
+        valido = false;
+      } else {
+        limpiarError(nombre);
+      }
+
+      // Validar correo
+      const correo = document.getElementById("correo");
+      const regexCorreo = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/;
+      if (!regexCorreo.test(correo.value.trim())) {
+        mostrarError(correo, "Ingresa un correo válido");
+        valido = false;
+      } else {
+        limpiarError(correo);
+      }
+
+      // Validar mensaje
+      const mensaje = document.getElementById("mensaje");
+      if (mensaje.value.trim().length < 10) {
+        mostrarError(mensaje, "El mensaje debe tener al menos 10 caracteres");
+        valido = false;
+      } else {
+        limpiarError(mensaje);
+      }
+
+      if (valido) {
+        alert("Formulario enviado correctamente 🎉");
+        form.reset();
+      }
+    });
+
+    function mostrarError(campo, mensaje) {
+      const error = campo.parentElement.querySelector(".error-message");
+      error.textContent = mensaje;
+      campo.classList.add("input-error");
+    }
+
+    function limpiarError(campo) {
+      const error = campo.parentElement.querySelector(".error-message");
+      error.textContent = "";
+      campo.classList.remove("input-error");
+    }
+  </script>
+
+  <script src="js/InicioScript.js"></script>
+</body>
+</html>
